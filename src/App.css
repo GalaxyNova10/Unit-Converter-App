@@ -1,38 +1,84 @@
-.App {
-  text-align: center;
+/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+/* --- 1. IMPORT THE NEW FONT --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+
+:root {
+  --primary-color: #5f27cd;
+  --secondary-color: #341f97;
+  --background-start: #e0c3fc;
+  --background-end: #8ec5fc;
+  --card-background: #ffffff;
+  --text-primary: #333;
+  --text-secondary: #555;
+  --border-color: #e0e0e0;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
   min-height: 100vh;
+}
+
+/* --- Centering the App Container --- */
+.App {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
 }
 
-.App-link {
-  color: #61dafb;
+/* --- Styling the Material UI Components --- */
+
+/* --- 2. APPLY THE NEW FONT TO THE TITLE --- */
+.MuiTypography-h3 {
+  font-family: 'Orbitron', sans-serif !important; /* Use the new font */
+  letter-spacing: 2px !important; /* Add some spacing */
+  font-weight: 700 !important;
+  margin-bottom: 24px !important;
+  background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Input Fields and Select Dropdowns */
+.MuiOutlinedInput-root {
+  border-radius: 12px !important;
+}
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--primary-color) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: var(--primary-color) !important;
+}
+
+/* Swap Button */
+.MuiIconButton-root {
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease !important;
+}
+.MuiIconButton-root:hover {
+  background-color: rgba(95, 39, 205, 0.05) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+/* Result Display */
+.MuiTypography-h4 {
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.MuiTypography-h4 .MuiIconButton-root {
+  border: none;
 }
